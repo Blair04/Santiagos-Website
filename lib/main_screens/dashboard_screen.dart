@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:flutter_application_1/main_screens/ai_recommendation_panel.dart';
 
 const int _lowStockThreshold = 1;
 
@@ -542,7 +543,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
           left: _buildRecentReceiptsSection(data.recentReceipts),
           right: _buildCategoryPerformanceSection(data.categoryPerformance),
         ),
+        const SizedBox(height: 24),
+        _buildAiRecommendationSection(),
       ],
+    );
+  }
+
+  Widget _buildAiRecommendationSection() {
+    return _buildContentSectionContainer(
+      title: 'AI Recommendation',
+      subtitle: 'What to restock from your order history · bestselling furniture online',
+      child: const AiRecommendationPanel(),
     );
   }
 
