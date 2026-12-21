@@ -2,11 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'otp_verification_screen.dart';
 
-/// One-time manager registration.
-///
-/// Only ever meant to be used once: after a manager account has been
-/// registered and confirmed, this screen becomes unreachable from the
-/// login screen (see `login_screen.dart`'s `_checkManagerExists`).
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
 
@@ -48,8 +43,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
     setState(() => _isLoading = true);
 
     try {
-      // Safety check: block a second registration even if this screen
-      // was somehow reached directly.
       final existing = await _supabase
           .from('app_state')
           .select('manager_registered')
@@ -61,8 +54,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
         return;
       }
 
-      // This sends a 6-digit code to the email (requires the Supabase
-      // "Confirm signup" email template to use {{ .Token }} — see notes).
       await _supabase.auth.signUp(
         email: email,
         password: password,
