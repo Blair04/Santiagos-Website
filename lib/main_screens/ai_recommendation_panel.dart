@@ -1,12 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Content of the "AI Recommendation" box on the dashboard.
-///
-/// Two views, each loaded on demand from the `ai-recommendations` Supabase
-/// Edge Function:
-/// * Restock suggestions based on the store's own order history.
-/// * Bestselling furniture in Philippine online stores, with images.
 class AiRecommendationPanel extends StatefulWidget {
   const AiRecommendationPanel({super.key});
 
@@ -56,7 +50,6 @@ class _AiRecommendationPanelState extends State<AiRecommendationPanel> {
     }
   }
 
-  /// "2026-09-29" -> "Sep 29, 2026", matching the dates elsewhere on the dashboard.
   String? _formatShortDate(String? isoDate) {
     final date = isoDate == null ? null : DateTime.tryParse(isoDate);
     if (date == null) return null;
@@ -472,7 +465,7 @@ class _AiRecommendationPanelState extends State<AiRecommendationPanel> {
               },
             ),
           ),
-          // Solid priority strip down the left edge, clipped by the card's rounded corners.
+
           Positioned(
             left: 0,
             top: 0,
@@ -485,9 +478,6 @@ class _AiRecommendationPanelState extends State<AiRecommendationPanel> {
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // Bestselling furniture online
-  // ---------------------------------------------------------------------------
 
   Widget _buildTrendingView() {
     final data = _trendingData;
