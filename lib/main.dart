@@ -24,12 +24,10 @@ void main() async {
 final GoRouter _router = GoRouter(
   initialLocation: '/home/dashboard',
 
-  // Runs on every navigation, so it always reads the latest login state
   redirect: (context, state) {
     final bool loggedIn = prefs.getBool('isAdminLoggedIn') ?? false;
     final String path = state.matchedLocation;
 
-    // pages anyone can open without logging in
     const publicPages = ['/login', '/forgot-password'];
     final bool isPublic = publicPages.contains(path);
 
@@ -50,7 +48,6 @@ final GoRouter _router = GoRouter(
     ),
     GoRoute(
       path: '/home/:tab',
-      // Fixed key: the page keeps its state when only the tab changes
       pageBuilder: (context, state) => NoTransitionPage(
         key: const ValueKey('home'),
         child: MainResponsivePage(
