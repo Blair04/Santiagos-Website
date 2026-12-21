@@ -22,7 +22,6 @@ class MainResponsivePage extends StatefulWidget {
 class _MainResponsivePageState extends State<MainResponsivePage> {
   static const String _localAvatarKey = 'santiagoBusinessLogoBase64';
 
-  // Order must match the nav item indexes (0..5)
   static const List<String> _tabs = [
     'dashboard', // 0
     'receipts', // 1
@@ -38,7 +37,6 @@ class _MainResponsivePageState extends State<MainResponsivePage> {
   bool _isDrawerOpen = false;
   Uint8List? _profileAvatarBytes;
 
-  // The selected page now comes from the URL
   int get _selectedIndex {
     final i = _tabs.indexOf(widget.tab);
     return i < 0 ? 0 : i;
@@ -53,7 +51,6 @@ class _MainResponsivePageState extends State<MainResponsivePage> {
   @override
   void didUpdateWidget(covariant MainResponsivePage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // Also runs when the browser Back/Forward button changes the tab
     if (oldWidget.tab != widget.tab) {
       if (_selectedIndex != 2) _highlightFurnitureId = null;
       if (_selectedIndex != 1) _highlightReceiptId = null;
@@ -280,7 +277,7 @@ class _MainResponsivePageState extends State<MainResponsivePage> {
                     child: NavigationContent(
                       selectedIndex: _selectedIndex,
                       onItemSelected: (index) {
-                        Navigator.pop(context); // close drawer first
+                        Navigator.pop(context); 
                         _onNavItemSelected(index);
                       },
                       onLogout: _confirmLogout,
