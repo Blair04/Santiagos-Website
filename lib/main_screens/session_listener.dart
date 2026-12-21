@@ -10,7 +10,7 @@ class SessionListener extends StatefulWidget {
     super.key,
     required this.child,
     required this.onTimeout,
-    this.duration = const Duration(minutes: 20), // Defaults to 20 minutes
+    this.duration = const Duration(minutes: 20), 
   });
 
   @override
@@ -32,7 +32,6 @@ class _SessionListenerState extends State<SessionListener> {
     super.dispose();
   }
 
-  // Starts or resets the inactivity timer
   void _startTimer() {
     _timer?.cancel(); 
     _timer = Timer(widget.duration, () {
